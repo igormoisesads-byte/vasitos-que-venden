@@ -35,7 +35,7 @@ section{padding:60px 0}
 .hero h1{font-size:clamp(32px,8vw,54px);color:#fff}
 .hero h1 em{color:var(--rosa2);font-style:italic}
 .hero .sub{font-size:19px;color:#EADCD6;max-width:640px;margin:0 auto 22px}
-.vsl{position:relative;width:100%;max-width:600px;margin:0 auto;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:4/5;box-shadow:0 30px 70px -20px rgba(232,51,111,.55);border:3px solid var(--rosa)}
+.vsl{position:relative;width:100%;max-width:400px;margin:0 auto;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:9/16;box-shadow:0 30px 70px -20px rgba(232,51,111,.55);border:3px solid var(--rosa)}
 .vsl video{width:100%;height:100%;display:block;object-fit:cover}
 .unmute{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(0,0,0,.45);color:#fff;border:0;cursor:pointer;font:800 22px 'DM Sans';gap:10px}
 .unmute span{background:var(--rosa);padding:16px 24px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:pulse 1.6s infinite}
@@ -140,6 +140,7 @@ footer{background:var(--osc);color:#A8968F;font-size:13px;padding:30px 0 40px;te
  .sticky.on{display:block}body{padding-bottom:80px}
 }
 </style>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
 </head>
 <body>
 
@@ -151,8 +152,8 @@ footer{background:var(--osc);color:#A8968F;font-size:13px;padding:30px 0 40px;te
   <h1>Convierte tu cocina en <em>tu propio negocio</em> de postres en vaso, empezando esta semana</h1>
   <p class="sub">Sin local, sin máquinas y sin experiencia. 100 postres que la gente pide por WhatsApp, cuánto cobrar por cada uno y los mensajes exactos para conseguir tus primeros pedidos.</p>
   <div class="vsl">
-   <video id="vsl" src="vsl.mp4" poster="vsl-poster.jpg" playsinline muted autoplay preload="auto"></video>
-   <button class="unmute" id="unmute" type="button"><span>🔊 Toca aquí para escuchar</span><small>El video ya empezó · dura menos de 6 minutos</small></button>
+   <video id="vsl" poster="vsl3-poster.jpg" playsinline muted autoplay preload="auto"></video>
+   <button class="unmute" id="unmute" type="button"><span>🔊 Toca aquí para escuchar</span><small>El video ya empezó · dura 3 minutos</small></button>
   </div>
   <a class="btn cta" href="#oferta">Quiero empezar mi negocio<small>Pago único US$ 5,90 · Acceso inmediato</small></a>
   <div class="trust"><span>🛡️ Garantía de 7 días</span><span>🔒 Pago seguro Hotmart</span><span>📱 Lo abres en el celular</span></div>
@@ -319,7 +320,10 @@ footer{background:var(--osc);color:#A8968F;font-size:13px;padding:30px 0 40px;te
   a.addEventListener('click',function(){try{fbq('trackCustom','ClickComprar',{value:5.90,currency:'USD'})}catch(e){}});
  });
  // VSL: começa mudo, toque liga o som e recomeça
- var v=document.getElementById('vsl'),u=document.getElementById('unmute'),sent={};
+ var v=document.getElementById('vsl'),u=document.getElementById('unmute'),sent={},SRC='vsl3.m3u8';
+ if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=SRC;}
+ else if(window.Hls&&Hls.isSupported()){var hls=new Hls({maxBufferLength:20});hls.loadSource(SRC);hls.attachMedia(v);hls.on(Hls.Events.MANIFEST_PARSED,function(){v.play().catch(function(){})});}
+
  u.addEventListener('click',function(){v.currentTime=0;v.muted=false;v.play();u.style.display='none';try{fbq('trackCustom','VSLPlaySom')}catch(e){}});
  v.addEventListener('click',function(){if(v.paused)v.play();else v.pause();});
  v.addEventListener('timeupdate',function(){if(v.muted||!v.duration)return;var p=Math.floor(v.currentTime/v.duration*4)*25;if(p>0&&!sent[p]){sent[p]=1;try{fbq('trackCustom','VSL'+p)}catch(e){}}});
